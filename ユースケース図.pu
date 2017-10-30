@@ -1,0 +1,34 @@
+@startuml
+title ユースケース図
+left to right direction
+skinparam packageStyle rectangle
+
+actor :ゲームマスター: as gm
+actor :プレイヤー: as player
+
+actor :charファイル: as charFile
+actor :scenariologファイル: as scenariologFile
+
+rectangle "プラットフォーム">{
+  rectangle "キャラクター管理"{
+    usecase (キャラクター作成) as charMake
+    usecase (キャラクター編集) as charEdit
+    usecase (キャラクター削除) as charDel
+  }
+
+  rectangle "トップページ"{
+    usecase (ルーム作成) as roomMake
+    usecase (ルーム入室) as roomAccses
+  }
+
+  rectangle "チャットルーム"{
+    usecase () as fileUpLoad
+  }
+
+}
+
+player -- charMake
+player -- charEdit
+player -- charDel
+
+@enduml
