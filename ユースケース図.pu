@@ -3,32 +3,57 @@ title ユースケース図
 left to right direction
 skinparam packageStyle rectangle
 
-actor :ゲームマスター: as gm
-actor :プレイヤー: as player
+actor : プレイヤー : as player
+actor : ゲームマスター : as gm
+actor : 専用フォルダ : as manageFolder
 
-actor :charファイル: as charFile
-actor :scenariologファイル: as scenariologFile
+rectangle "トップページ" as topPage{
+  usecase (ルーム作成) as roomMake
+  usecase (ルーム入室) as roomAccses
+}
 
-rectangle "プラットフォーム">{
-  rectangle "キャラクター管理"{
-    usecase (キャラクター作成) as charMake
-    usecase (キャラクター編集) as charEdit
-    usecase (キャラクター削除) as charDel
-  }
+rectangle "キャラクター管理" as charManagement{
+  usecase (キャラクター作成) as charMake
+  usecase (キャラクター編集) as charEdit
+  usecase (キャラクター削除) as charDel
+}
 
-  rectangle "トップページ"{
-    usecase (ルーム作成) as roomMake
-    usecase (ルーム入室) as roomAccses
-  }
-
-  rectangle "チャットルーム"{
-    usecase () as fileUpLoad
-  }
-
+rectangle "チャットルーム" as chatRoom{
+  usecase (ファイルアップロード) as fileUpLoad
+  usecase (チャットログ保存) as logSave
+  usecase (ウィンドウの表示) as windowView
+  usecase (ウィンドウの非表示) as windowHide
+  usecase (コマの表示) as pieceView
+  usecase (コマの非表示) as pieceHide
+  usecase (マップの設定) as mapSet
+  usecase (グリッドの表示) as gridView
+  usecase (グリッドの非表示) as gridHide
+  usecase (トップへ戻る) as backTop
 }
 
 player -- charMake
 player -- charEdit
 player -- charDel
+
+player -- roomMake
+player -- roomAccses
+
+player -- fileUpLoad
+player -- logSave
+player -- windowView
+player -- windowHide
+player -- pieceView
+player -- pieceHide
+player -- mapSet
+player -- gridView
+player -- gridHide
+player -- backTop
+
+charMake -- manageFolder
+charEdit -- manageFolder
+charDel -- manageFolder
+
+fileUpLoad -- manageFolder
+logSave -- manageFolder
 
 @enduml
