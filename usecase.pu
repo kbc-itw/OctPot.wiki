@@ -7,6 +7,8 @@ actor : プレイヤー : as player
 actor : ゲームマスター : as gm
 actor : 専用フォルダ : as manageFolder
 
+:player: <|-- :gm:
+
 rectangle "トップページ" as topPage{
   usecase (ルーム作成) as roomMake
   usecase (ルーム入室) as roomAccses
@@ -31,20 +33,21 @@ rectangle "チャットルーム" as chatRoom{
   usecase (トップへ戻る) as backTop
 }
 
+gm -- roomMake
+gm -- mapSet
+gm -- pieceView
+gm -- pieceHide
+
 player -- charMake
 player -- charEdit
 player -- charDel
 
-player -- roomMake
 player -- roomAccses
 
 player -- fileUpLoad
 player -- logSave
 player -- windowView
 player -- windowHide
-player -- pieceView
-player -- pieceHide
-player -- mapSet
 player -- gridView
 player -- gridHide
 player -- backTop
