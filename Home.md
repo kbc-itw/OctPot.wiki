@@ -1,1 +1,1 @@
-Welcome to the TRPGWebPlatform wiki!
+Welcome to the OctPot wiki!
